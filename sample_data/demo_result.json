@@ -1,0 +1,1718 @@
+{
+  "app": {
+    "app_id": "demo-app",
+    "name": "导入数据（demo-app）",
+    "storefront": "us",
+    "rating": null,
+    "rating_count": null,
+    "version": null
+  },
+  "reviews": [
+    {
+      "id": "r001",
+      "app_id": "demo-app",
+      "rating": 1,
+      "title": "Crashes on subscribe",
+      "body": "The app crashes every time I tap the subscribe button. I cannot pay at all.",
+      "author": "alice",
+      "date": "2026-08-18T10:00:00+00:00",
+      "version": "3.2.1",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "7bb2bb0afb094860",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r002",
+      "app_id": "demo-app",
+      "rating": 1,
+      "title": "Charged twice",
+      "body": "I was charged twice for the yearly subscription and no refund yet.",
+      "author": "bob",
+      "date": "2026-08-16T09:30:00+00:00",
+      "version": "3.2.0",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "891aa0bad45515a2",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r003",
+      "app_id": "demo-app",
+      "rating": 2,
+      "title": "Very laggy",
+      "body": "Scrolling is very laggy on my iPhone 12, freezes for seconds.",
+      "author": "carol",
+      "date": "2026-08-14T08:00:00+00:00",
+      "version": "3.2.0",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "88d7dfda758a9278",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r004",
+      "app_id": "demo-app",
+      "rating": 1,
+      "title": "Won't open after update",
+      "body": "After the latest update the app just shows a black screen and closes.",
+      "author": "dave",
+      "date": "2026-08-12T07:15:00+00:00",
+      "version": "3.2.1",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "db9d5f84fbebbfd7",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r005",
+      "app_id": "demo-app",
+      "rating": 2,
+      "title": "Battery drain",
+      "body": "This app drains my battery even in background, lost 40% overnight.",
+      "author": "erin",
+      "date": "2026-08-10T06:45:00+00:00",
+      "version": "3.1.9",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "76d1e27f138e5f97",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r006",
+      "app_id": "demo-app",
+      "rating": 1,
+      "title": "Subscription too expensive",
+      "body": "The subscription price is way too high for what it offers.",
+      "author": "frank",
+      "date": "2026-08-08T05:00:00+00:00",
+      "version": "3.1.9",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "641ec87a81026f6f",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r007",
+      "app_id": "demo-app",
+      "rating": 3,
+      "title": "Okay but login issues",
+      "body": "It works but sometimes I have to log in again for no reason.",
+      "author": "grace",
+      "date": "2026-08-05T04:20:00+00:00",
+      "version": "3.1.8",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "c29cb8a88f627b53",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r008",
+      "app_id": "demo-app",
+      "rating": 3,
+      "title": "Average",
+      "body": "Decent app but missing dark mode and offline support.",
+      "author": "henry",
+      "date": "2026-08-03T03:30:00+00:00",
+      "version": "3.1.8",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "3095cfc3a2866950",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r009",
+      "app_id": "demo-app",
+      "rating": 4,
+      "title": "Great tool",
+      "body": "Really useful for tracking my habits, sync works well.",
+      "author": "iris",
+      "date": "2026-08-01T02:00:00+00:00",
+      "version": "3.1.7",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "1b01c802e452ffe8",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r010",
+      "app_id": "demo-app",
+      "rating": 5,
+      "title": "Love it",
+      "body": "Best app in this category, the reminders are super helpful.",
+      "author": "jack",
+      "date": "2026-07-28T01:00:00+00:00",
+      "version": "3.1.7",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "84a859eb8508735e",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r011",
+      "app_id": "demo-app",
+      "rating": 4,
+      "title": "Solid experience",
+      "body": "Good design and stable, just wish export to CSV was free.",
+      "author": "kate",
+      "date": "2026-07-25T00:30:00+00:00",
+      "version": "3.1.6",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "f42426d780fa75ac",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r012",
+      "app_id": "demo-app",
+      "rating": 5,
+      "title": "Excellent",
+      "body": "Simple and effective, exactly what I needed.",
+      "author": "leo",
+      "date": "2026-07-22T23:00:00+00:00",
+      "version": "3.1.6",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "3bc439bd92b0df1a",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r013",
+      "app_id": "demo-app",
+      "rating": 2,
+      "title": "Freezes on export",
+      "body": "Trying to export my data freezes the whole app.",
+      "author": "mia",
+      "date": "2026-07-20T22:10:00+00:00",
+      "version": "3.1.5",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "63d5299ff8477a5d",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r014",
+      "app_id": "demo-app",
+      "rating": 1,
+      "title": "Data lost",
+      "body": "All my data disappeared after the sync. No way to recover.",
+      "author": "nick",
+      "date": "2026-07-18T21:00:00+00:00",
+      "version": "3.1.5",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "7c3d5fd3d59b292d",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r015",
+      "app_id": "demo-app",
+      "rating": 4,
+      "title": "Nice but pricey",
+      "body": "Works well, but the pro plan is a bit expensive.",
+      "author": "olivia",
+      "date": "2026-07-15T20:00:00+00:00",
+      "version": "3.1.4",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "c641c43408d47f5d",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r016",
+      "app_id": "demo-app",
+      "rating": 5,
+      "title": "Perfect for daily use",
+      "body": "I use it every day and it never lets me down.",
+      "author": "peter",
+      "date": "2026-07-12T19:00:00+00:00",
+      "version": "3.1.4",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "972f7355aaefa89d",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r017",
+      "app_id": "demo-app",
+      "rating": 1,
+      "title": "Crash loop",
+      "body": "Stuck in a crash loop after the update, unusable.",
+      "author": "quincy",
+      "date": "2026-08-19T18:00:00+00:00",
+      "version": "3.2.1",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "966f6f7ee59755ff",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r018",
+      "app_id": "demo-app",
+      "rating": 3,
+      "title": "评论有点卡",
+      "body": "功能还行,但界面偶尔卡顿,希望优化性能。",
+      "author": "小张",
+      "date": "2026-08-17T12:00:00+00:00",
+      "version": "3.2.0",
+      "country": null,
+      "lang": "zh-cn",
+      "source": "import",
+      "raw_hash": "77e8f18976592bb5",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r019",
+      "app_id": "demo-app",
+      "rating": 5,
+      "title": "很满意",
+      "body": "整体体验很好,同步速度也快,推荐。",
+      "author": "小李",
+      "date": "2026-08-13T11:00:00+00:00",
+      "version": "3.2.0",
+      "country": null,
+      "lang": "zh-cn",
+      "source": "import",
+      "raw_hash": "a31270035fbd7a59",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    },
+    {
+      "id": "r020",
+      "app_id": "demo-app",
+      "rating": 2,
+      "title": "Sub expired early",
+      "body": "My subscription expired one week early and support is slow.",
+      "author": "rachel",
+      "date": "2026-08-11T16:00:00+00:00",
+      "version": "3.1.9",
+      "country": null,
+      "lang": "en",
+      "source": "import",
+      "raw_hash": "84ad86a84712d39e",
+      "is_duplicate": false,
+      "pii_redacted": false,
+      "translated_body": null
+    }
+  ],
+  "stats": {
+    "total": 20,
+    "avg_rating": 2.75,
+    "rating_distribution": {
+      "1": 6,
+      "2": 4,
+      "3": 3,
+      "4": 3,
+      "5": 4
+    },
+    "low_rating_count": 10,
+    "high_rating_count": 7,
+    "recent_30d_count": 17,
+    "language_distribution": {
+      "en": 18,
+      "zh-cn": 2
+    }
+  },
+  "themes": [
+    {
+      "id": "T01",
+      "name": "崩溃与启动问题",
+      "description": "用户报告应用在订阅、更新后或启动时崩溃，导致无法使用。",
+      "keywords": [
+        "崩溃",
+        "crash",
+        "黑屏",
+        "无法打开",
+        "crash loop"
+      ],
+      "example_review_ids": [
+        "r001",
+        "r004",
+        "r017"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "性能卡顿",
+      "description": "应用在滚动、导出等操作时出现卡顿或冻结，影响用户体验。",
+      "keywords": [
+        "卡顿",
+        "laggy",
+        "freezes",
+        "冻结",
+        "卡"
+      ],
+      "example_review_ids": [
+        "r003",
+        "r013",
+        "r018"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "订阅与收费问题",
+      "description": "用户抱怨订阅价格过高、重复扣费、订阅提前到期等问题。",
+      "keywords": [
+        "订阅",
+        "收费",
+        "扣费",
+        "价格",
+        "subscription",
+        "charged"
+      ],
+      "example_review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "数据丢失与同步问题",
+      "description": "用户数据在同步后丢失，或同步功能异常，导致数据无法恢复。",
+      "keywords": [
+        "数据丢失",
+        "同步",
+        "sync",
+        "数据消失",
+        "recover"
+      ],
+      "example_review_ids": [
+        "r014"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "电池耗电",
+      "description": "应用在后台运行时消耗大量电量，导致电池快速耗尽。",
+      "keywords": [
+        "电池",
+        "耗电",
+        "battery drain",
+        "电量"
+      ],
+      "example_review_ids": [
+        "r005"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "登录问题",
+      "description": "用户需要频繁重新登录，登录状态不稳定。",
+      "keywords": [
+        "登录",
+        "login",
+        "重新登录",
+        "登录问题"
+      ],
+      "example_review_ids": [
+        "r007"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "功能缺失",
+      "description": "用户希望增加暗黑模式、离线支持等缺失功能。",
+      "keywords": [
+        "暗黑模式",
+        "dark mode",
+        "离线",
+        "offline",
+        "功能缺失"
+      ],
+      "example_review_ids": [
+        "r008"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "正面评价",
+      "description": "用户对应用的整体体验、同步速度和提醒功能表示满意。",
+      "keywords": [
+        "好用",
+        "满意",
+        "推荐",
+        "great",
+        "love",
+        "excellent",
+        "perfect"
+      ],
+      "example_review_ids": [
+        "r009",
+        "r010",
+        "r019"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "价格敏感",
+      "description": "用户认为应用价格偏高，尤其是专业版或导出功能收费。",
+      "keywords": [
+        "价格",
+        "贵",
+        "pricey",
+        "expensive",
+        "收费"
+      ],
+      "example_review_ids": [
+        "r011",
+        "r015"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "稳定性与可靠性",
+      "description": "用户认为应用稳定可靠，日常使用无问题。",
+      "keywords": [
+        "稳定",
+        "可靠",
+        "stable",
+        "reliable",
+        "never lets me down"
+      ],
+      "example_review_ids": [
+        "r012",
+        "r016"
+      ]
+    }
+  ],
+  "review_themes": [
+    {
+      "review_id": "r001",
+      "theme_ids": [
+        "T01"
+      ],
+      "confidence": 0.95,
+      "excerpt": "The app crashes every time I tap the subscribe button."
+    },
+    {
+      "review_id": "r002",
+      "theme_ids": [
+        "T03"
+      ],
+      "confidence": 0.95,
+      "excerpt": "I was charged twice for the yearly subscription and no refund yet."
+    },
+    {
+      "review_id": "r003",
+      "theme_ids": [
+        "T02"
+      ],
+      "confidence": 0.9,
+      "excerpt": "Scrolling is very laggy on my iPhone 12, freezes for seconds."
+    },
+    {
+      "review_id": "r004",
+      "theme_ids": [
+        "T01"
+      ],
+      "confidence": 0.95,
+      "excerpt": "After the latest update the app just shows a black screen and closes."
+    },
+    {
+      "review_id": "r005",
+      "theme_ids": [
+        "T05"
+      ],
+      "confidence": 0.95,
+      "excerpt": "This app drains my battery even in background, lost 40% overnight."
+    },
+    {
+      "review_id": "r006",
+      "theme_ids": [
+        "T03",
+        "T09"
+      ],
+      "confidence": 0.9,
+      "excerpt": "The subscription price is way too high for what it offers."
+    },
+    {
+      "review_id": "r007",
+      "theme_ids": [
+        "T06"
+      ],
+      "confidence": 0.9,
+      "excerpt": "sometimes I have to log in again for no reason."
+    },
+    {
+      "review_id": "r008",
+      "theme_ids": [
+        "T07"
+      ],
+      "confidence": 0.9,
+      "excerpt": "missing dark mode and offline support."
+    },
+    {
+      "review_id": "r009",
+      "theme_ids": [
+        "T08"
+      ],
+      "confidence": 0.9,
+      "excerpt": "Really useful for tracking my habits, sync works well."
+    },
+    {
+      "review_id": "r010",
+      "theme_ids": [
+        "T08"
+      ],
+      "confidence": 0.95,
+      "excerpt": "Best app in this category, the reminders are super helpful."
+    },
+    {
+      "review_id": "r011",
+      "theme_ids": [
+        "T09"
+      ],
+      "confidence": 0.9,
+      "excerpt": "just wish export to CSV was free."
+    },
+    {
+      "review_id": "r012",
+      "theme_ids": [
+        "T10"
+      ],
+      "confidence": 0.9,
+      "excerpt": "Simple and effective, exactly what I needed."
+    },
+    {
+      "review_id": "r013",
+      "theme_ids": [
+        "T02"
+      ],
+      "confidence": 0.9,
+      "excerpt": "Trying to export my data freezes the whole app."
+    },
+    {
+      "review_id": "r014",
+      "theme_ids": [
+        "T04"
+      ],
+      "confidence": 0.95,
+      "excerpt": "All my data disappeared after the sync. No way to recover."
+    },
+    {
+      "review_id": "r015",
+      "theme_ids": [
+        "T09"
+      ],
+      "confidence": 0.9,
+      "excerpt": "the pro plan is a bit expensive."
+    },
+    {
+      "review_id": "r016",
+      "theme_ids": [
+        "T10"
+      ],
+      "confidence": 0.95,
+      "excerpt": "never lets me down"
+    },
+    {
+      "review_id": "r017",
+      "theme_ids": [
+        "T01"
+      ],
+      "confidence": 0.95,
+      "excerpt": "Stuck in a crash loop after the update, unusable."
+    },
+    {
+      "review_id": "r018",
+      "theme_ids": [
+        "T02"
+      ],
+      "confidence": 0.9,
+      "excerpt": "界面偶尔卡顿"
+    },
+    {
+      "review_id": "r019",
+      "theme_ids": [
+        "T08"
+      ],
+      "confidence": 0.9,
+      "excerpt": "整体体验很好,同步速度也快,推荐。"
+    },
+    {
+      "review_id": "r020",
+      "theme_ids": [
+        "T03"
+      ],
+      "confidence": 0.9,
+      "excerpt": "My subscription expired one week early"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "theme_id": "T01",
+      "title": "崩溃与启动问题阻碍订阅转化",
+      "summary": "用户报告在点击订阅按钮时应用崩溃，导致无法完成支付；另有用户在更新后遇到黑屏或崩溃循环，应用无法正常启动和使用。这些问题直接阻碍了订阅流程，严重影响用户体验和转化率。",
+      "review_ids": [
+        "r001",
+        "r004",
+        "r017"
+      ],
+      "sample_count": 3,
+      "severity_score": 1.0,
+      "recency_score": 1.0,
+      "priority": "P0",
+      "confidence": "high",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": false
+    },
+    {
+      "id": "F02",
+      "theme_id": "T02",
+      "title": "性能卡顿影响用户体验",
+      "summary": "用户反馈在滚动和导出数据时出现卡顿或冻结，影响操作流畅性，降低满意度。",
+      "review_ids": [
+        "r003",
+        "r013",
+        "r018"
+      ],
+      "sample_count": 3,
+      "severity_score": 0.67,
+      "recency_score": 1.0,
+      "priority": "P1",
+      "confidence": "high",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": false
+    },
+    {
+      "id": "F03",
+      "theme_id": "T03",
+      "title": "订阅计费与到期问题",
+      "summary": "用户反映订阅存在重复扣费、价格过高以及提前到期等问题，且退款和客服支持不及时，影响订阅体验和转化。",
+      "review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ],
+      "sample_count": 3,
+      "severity_score": 1.0,
+      "recency_score": 1.0,
+      "priority": "P0",
+      "confidence": "high",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": false
+    },
+    {
+      "id": "F04",
+      "theme_id": "T04",
+      "title": "同步后数据丢失且无法恢复",
+      "summary": "用户报告在同步操作后所有数据消失，且没有恢复途径，严重影响数据完整性和用户信任，直接阻碍订阅转化。",
+      "review_ids": [
+        "r014"
+      ],
+      "sample_count": 1,
+      "severity_score": 1.0,
+      "recency_score": 0.0,
+      "priority": "P1",
+      "confidence": "low",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": true
+    },
+    {
+      "id": "F05",
+      "theme_id": "T05",
+      "title": "后台耗电严重",
+      "summary": "用户反映应用在后台运行时消耗大量电量，导致电池快速耗尽，一晚上损失40%电量。",
+      "review_ids": [
+        "r005"
+      ],
+      "sample_count": 1,
+      "severity_score": 1.0,
+      "recency_score": 1.0,
+      "priority": "P1",
+      "confidence": "low",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": true
+    },
+    {
+      "id": "F06",
+      "theme_id": "T06",
+      "title": "用户需要频繁重新登录，登录状态不稳定",
+      "summary": "评论指出应用偶尔会无故要求用户重新登录，导致登录状态不稳定，影响使用体验，可能对订阅转化产生负面影响。",
+      "review_ids": [
+        "r007"
+      ],
+      "sample_count": 1,
+      "severity_score": 0.0,
+      "recency_score": 1.0,
+      "priority": "P2",
+      "confidence": "low",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": true
+    },
+    {
+      "id": "F07",
+      "theme_id": "T07",
+      "title": "用户期望增加暗黑模式与离线支持",
+      "summary": "用户认为应用功能不完整，缺少暗黑模式和离线支持，影响了使用体验和订阅意愿。",
+      "review_ids": [
+        "r008"
+      ],
+      "sample_count": 1,
+      "severity_score": 0.0,
+      "recency_score": 1.0,
+      "priority": "P2",
+      "confidence": "low",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": true
+    },
+    {
+      "id": "F08",
+      "theme_id": "T08",
+      "title": "用户对整体体验、同步速度和提醒功能表示满意",
+      "summary": "用户普遍认为应用在习惯追踪、同步速度和提醒功能方面表现出色，整体体验良好，推荐使用。",
+      "review_ids": [
+        "r009",
+        "r010",
+        "r019"
+      ],
+      "sample_count": 3,
+      "severity_score": 0.0,
+      "recency_score": 1.0,
+      "priority": "P2",
+      "confidence": "high",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": false
+    },
+    {
+      "id": "F09",
+      "theme_id": "T09",
+      "title": "价格敏感：订阅价格偏高",
+      "summary": "用户普遍认为订阅价格过高，尤其是专业版和导出功能收费，导致部分用户不满。",
+      "review_ids": [
+        "r006",
+        "r011",
+        "r015"
+      ],
+      "sample_count": 3,
+      "severity_score": 0.33,
+      "recency_score": 0.67,
+      "priority": "P0",
+      "confidence": "high",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": false
+    },
+    {
+      "id": "F10",
+      "theme_id": "T10",
+      "title": "应用稳定可靠，日常使用无问题",
+      "summary": "用户反馈应用简单有效，日常使用中从未出现问题，表明稳定性与可靠性良好。",
+      "review_ids": [
+        "r012",
+        "r016"
+      ],
+      "sample_count": 2,
+      "severity_score": 0.0,
+      "recency_score": 0.5,
+      "priority": "P2",
+      "confidence": "high",
+      "conflicts": [],
+      "source_kind": "model",
+      "assumption": false
+    }
+  ],
+  "version_plan": [
+    {
+      "version": "v1.1",
+      "name": "修复版",
+      "goal": "优先修复 P0 严重问题（崩溃/付费等）",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-008"
+      ],
+      "rationale": "包含 3 条优先级 v1.1 对应的需求。"
+    },
+    {
+      "version": "v1.2",
+      "name": "改进版",
+      "goal": "优化体验，处理 P1 问题",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-004",
+        "REQ-005"
+      ],
+      "rationale": "包含 3 条优先级 v1.2 对应的需求。"
+    },
+    {
+      "version": "v2.0",
+      "name": "新功能版",
+      "goal": "新增 P2 需求与长期改进",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-007"
+      ],
+      "rationale": "包含 2 条优先级 v2.0 对应的需求。"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "finding_ids": [
+        "F01"
+      ],
+      "review_ids": [
+        "r001",
+        "r004",
+        "r017"
+      ],
+      "title": "修复订阅流程中的崩溃问题",
+      "description": "解决用户在点击订阅按钮时应用崩溃的问题，确保订阅流程稳定可靠，不因崩溃导致支付中断。",
+      "priority": "P0",
+      "acceptance_criteria": [
+        "在点击订阅按钮时，应用不会崩溃，支付流程可正常完成。",
+        "在订阅流程中，应用无崩溃、无黑屏、无闪退现象。",
+        "在更新后，应用可正常启动，无崩溃循环。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-002",
+      "finding_ids": [
+        "F02"
+      ],
+      "review_ids": [
+        "r003",
+        "r013",
+        "r018"
+      ],
+      "title": "优化应用性能，减少卡顿和冻结",
+      "description": "提升应用在滚动和导出数据时的流畅度，避免卡顿或冻结，改善用户体验。",
+      "priority": "P1",
+      "acceptance_criteria": [
+        "在滚动列表时，帧率保持稳定，无明显卡顿。",
+        "导出数据操作在合理时间内完成，不出现界面冻结。",
+        "在低端设备上，性能表现可接受。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-003",
+      "finding_ids": [
+        "F03"
+      ],
+      "review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ],
+      "title": "修复订阅计费与到期问题",
+      "description": "解决重复扣费、价格过高、提前到期等问题，并提升退款和客服支持响应速度。",
+      "priority": "P0",
+      "acceptance_criteria": [
+        "用户不会遇到重复扣费的情况。",
+        "订阅到期时间准确，不会提前到期。",
+        "用户申请退款后，客服在24小时内响应并处理。",
+        "订阅价格显示清晰，无隐藏费用。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-004",
+      "finding_ids": [
+        "F04"
+      ],
+      "review_ids": [
+        "r014"
+      ],
+      "title": "防止同步后数据丢失并提供恢复机制",
+      "description": "确保同步操作不会导致数据丢失，并提供数据恢复功能，增强用户信任。",
+      "priority": "P1",
+      "acceptance_criteria": [
+        "同步操作后，所有数据完整保留，无丢失。",
+        "提供数据备份和恢复功能，用户可手动恢复。",
+        "同步失败时，有明确提示并提供重试选项。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-005",
+      "finding_ids": [
+        "F05"
+      ],
+      "review_ids": [
+        "r005"
+      ],
+      "title": "优化后台耗电问题",
+      "description": "减少应用在后台运行时的电量消耗，避免电池快速耗尽。",
+      "priority": "P1",
+      "acceptance_criteria": [
+        "应用在后台运行8小时，电量消耗不超过5%。",
+        "后台活动（如同步、刷新）频率降低，且不影响功能。",
+        "提供后台活动设置，允许用户自定义。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-006",
+      "finding_ids": [
+        "F06"
+      ],
+      "review_ids": [
+        "r007"
+      ],
+      "title": "稳定登录状态，减少频繁重新登录",
+      "description": "确保用户登录状态稳定，不会无故要求重新登录。",
+      "priority": "P2",
+      "acceptance_criteria": [
+        "在正常使用期间，用户不会收到重新登录提示。",
+        "应用重启后，登录状态保持。",
+        "网络切换时，登录状态不丢失。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-007",
+      "finding_ids": [
+        "F07"
+      ],
+      "review_ids": [
+        "r008"
+      ],
+      "title": "增加暗黑模式与离线支持",
+      "description": "满足用户对暗黑模式和离线功能的需求，提升使用体验和订阅意愿。",
+      "priority": "P2",
+      "acceptance_criteria": [
+        "应用提供暗黑模式，并跟随系统设置。",
+        "在无网络环境下，核心功能（如查看、编辑）可用。",
+        "离线时，数据可缓存，联网后自动同步。"
+      ],
+      "target_version": ""
+    },
+    {
+      "id": "REQ-008",
+      "finding_ids": [
+        "F09"
+      ],
+      "review_ids": [
+        "r006",
+        "r011",
+        "r015"
+      ],
+      "title": "优化订阅价格策略",
+      "description": "调整订阅价格或提供更多优惠，以降低用户对价格过高的不满。",
+      "priority": "P0",
+      "acceptance_criteria": [
+        "提供更灵活的订阅选项（如月付、年付、终身买断）。",
+        "对专业版和导出功能提供免费试用或折扣。",
+        "价格调整后，用户反馈满意度提升。"
+      ],
+      "target_version": ""
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "requirement_id": "REQ-001",
+      "review_ids": [
+        "r001",
+        "r004",
+        "r017"
+      ],
+      "title": "验证点击订阅按钮不崩溃且支付流程正常",
+      "preconditions": [
+        "应用已安装并启动",
+        "用户已登录",
+        "网络连接正常"
+      ],
+      "steps": [
+        "打开应用",
+        "进入订阅页面",
+        "点击订阅按钮",
+        "完成支付流程"
+      ],
+      "expected_result": "点击订阅按钮后应用不崩溃，支付流程正常完成，无闪退或黑屏。"
+    },
+    {
+      "id": "TC-002",
+      "requirement_id": "REQ-001",
+      "review_ids": [
+        "r001",
+        "r004",
+        "r017"
+      ],
+      "title": "验证订阅流程中无崩溃、黑屏、闪退",
+      "preconditions": [
+        "应用已安装并启动",
+        "用户已登录",
+        "网络连接正常"
+      ],
+      "steps": [
+        "打开应用",
+        "进入订阅页面",
+        "点击订阅按钮",
+        "在支付过程中切换网络或后台",
+        "返回应用继续支付"
+      ],
+      "expected_result": "整个订阅流程中应用无崩溃、无黑屏、无闪退现象。"
+    },
+    {
+      "id": "TC-003",
+      "requirement_id": "REQ-001",
+      "review_ids": [
+        "r001",
+        "r004",
+        "r017"
+      ],
+      "title": "验证更新后应用正常启动无崩溃循环",
+      "preconditions": [
+        "应用已安装旧版本",
+        "用户已登录",
+        "网络连接正常"
+      ],
+      "steps": [
+        "从App Store更新应用",
+        "启动应用",
+        "进入订阅页面",
+        "点击订阅按钮"
+      ],
+      "expected_result": "更新后应用正常启动，无崩溃循环，订阅流程正常。"
+    },
+    {
+      "id": "TC-004",
+      "requirement_id": "REQ-002",
+      "review_ids": [
+        "r003",
+        "r013",
+        "r018"
+      ],
+      "title": "验证滚动列表时帧率稳定无卡顿",
+      "preconditions": [
+        "应用已启动",
+        "有足够的数据列表"
+      ],
+      "steps": [
+        "打开应用",
+        "进入列表页面",
+        "快速滚动列表"
+      ],
+      "expected_result": "滚动时帧率稳定，无明显卡顿。"
+    },
+    {
+      "id": "TC-005",
+      "requirement_id": "REQ-002",
+      "review_ids": [
+        "r003",
+        "r013",
+        "r018"
+      ],
+      "title": "验证导出数据操作不冻结界面",
+      "preconditions": [
+        "应用已启动",
+        "有数据可导出"
+      ],
+      "steps": [
+        "打开应用",
+        "选择导出数据",
+        "执行导出操作"
+      ],
+      "expected_result": "导出操作在合理时间内完成，界面不冻结。"
+    },
+    {
+      "id": "TC-006",
+      "requirement_id": "REQ-002",
+      "review_ids": [
+        "r003",
+        "r013",
+        "r018"
+      ],
+      "title": "验证低端设备上性能可接受",
+      "preconditions": [
+        "在低端设备上安装应用",
+        "应用已启动"
+      ],
+      "steps": [
+        "打开应用",
+        "滚动列表",
+        "执行导出操作"
+      ],
+      "expected_result": "在低端设备上，滚动和导出操作性能可接受，无明显卡顿或冻结。"
+    },
+    {
+      "id": "TC-007",
+      "requirement_id": "REQ-003",
+      "review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ],
+      "title": "验证不会重复扣费",
+      "preconditions": [
+        "用户已订阅",
+        "订阅周期已结束"
+      ],
+      "steps": [
+        "检查订阅状态",
+        "等待订阅到期",
+        "检查扣费记录"
+      ],
+      "expected_result": "订阅到期后不会重复扣费，扣费记录准确。"
+    },
+    {
+      "id": "TC-008",
+      "requirement_id": "REQ-003",
+      "review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ],
+      "title": "验证订阅到期时间准确",
+      "preconditions": [
+        "用户已订阅"
+      ],
+      "steps": [
+        "查看订阅到期时间",
+        "等待到期日",
+        "检查应用状态"
+      ],
+      "expected_result": "订阅到期时间准确，不会提前到期。"
+    },
+    {
+      "id": "TC-009",
+      "requirement_id": "REQ-003",
+      "review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ],
+      "title": "验证退款客服响应速度",
+      "preconditions": [
+        "用户已订阅",
+        "用户申请退款"
+      ],
+      "steps": [
+        "提交退款申请",
+        "等待客服响应"
+      ],
+      "expected_result": "客服在24小时内响应并处理退款申请。"
+    },
+    {
+      "id": "TC-010",
+      "requirement_id": "REQ-003",
+      "review_ids": [
+        "r002",
+        "r006",
+        "r020"
+      ],
+      "title": "验证订阅价格显示清晰无隐藏费用",
+      "preconditions": [
+        "应用已启动"
+      ],
+      "steps": [
+        "进入订阅页面",
+        "查看价格信息"
+      ],
+      "expected_result": "订阅价格显示清晰，无隐藏费用。"
+    },
+    {
+      "id": "TC-011",
+      "requirement_id": "REQ-004",
+      "review_ids": [
+        "r014"
+      ],
+      "title": "验证同步后数据完整无丢失",
+      "preconditions": [
+        "应用已启动",
+        "有数据可同步"
+      ],
+      "steps": [
+        "打开应用",
+        "执行同步操作",
+        "检查数据完整性"
+      ],
+      "expected_result": "同步后所有数据完整保留，无丢失。"
+    },
+    {
+      "id": "TC-012",
+      "requirement_id": "REQ-004",
+      "review_ids": [
+        "r014"
+      ],
+      "title": "验证数据备份和恢复功能",
+      "preconditions": [
+        "应用已启动",
+        "有数据可备份"
+      ],
+      "steps": [
+        "打开应用",
+        "执行备份操作",
+        "删除部分数据",
+        "执行恢复操作"
+      ],
+      "expected_result": "备份和恢复功能正常，用户可手动恢复数据。"
+    },
+    {
+      "id": "TC-013",
+      "requirement_id": "REQ-004",
+      "review_ids": [
+        "r014"
+      ],
+      "title": "验证同步失败时提示和重试",
+      "preconditions": [
+        "应用已启动",
+        "网络连接不稳定"
+      ],
+      "steps": [
+        "打开应用",
+        "执行同步操作",
+        "模拟网络失败",
+        "观察提示",
+        "点击重试"
+      ],
+      "expected_result": "同步失败时有明确提示，并提供重试选项。"
+    },
+    {
+      "id": "TC-014",
+      "requirement_id": "REQ-005",
+      "review_ids": [
+        "r005"
+      ],
+      "title": "验证后台运行8小时电量消耗不超过5%",
+      "preconditions": [
+        "应用已安装",
+        "设备电量充满"
+      ],
+      "steps": [
+        "启动应用",
+        "将应用置于后台",
+        "等待8小时",
+        "检查电量消耗"
+      ],
+      "expected_result": "应用在后台运行8小时，电量消耗不超过5%。"
+    },
+    {
+      "id": "TC-015",
+      "requirement_id": "REQ-005",
+      "review_ids": [
+        "r005"
+      ],
+      "title": "验证后台活动频率降低且不影响功能",
+      "preconditions": [
+        "应用已启动",
+        "有后台同步和刷新功能"
+      ],
+      "steps": [
+        "启动应用",
+        "将应用置于后台",
+        "观察后台活动频率",
+        "回到应用检查功能"
+      ],
+      "expected_result": "后台活动频率降低，且不影响应用功能。"
+    },
+    {
+      "id": "TC-016",
+      "requirement_id": "REQ-005",
+      "review_ids": [
+        "r005"
+      ],
+      "title": "验证后台活动设置可用",
+      "preconditions": [
+        "应用已启动"
+      ],
+      "steps": [
+        "打开设置",
+        "找到后台活动设置",
+        "自定义后台活动频率"
+      ],
+      "expected_result": "提供后台活动设置，允许用户自定义。"
+    },
+    {
+      "id": "TC-017",
+      "requirement_id": "REQ-006",
+      "review_ids": [
+        "r007"
+      ],
+      "title": "验证正常使用期间不要求重新登录",
+      "preconditions": [
+        "用户已登录",
+        "应用已启动"
+      ],
+      "steps": [
+        "打开应用",
+        "正常使用一段时间",
+        "观察是否出现重新登录提示"
+      ],
+      "expected_result": "正常使用期间不会收到重新登录提示。"
+    },
+    {
+      "id": "TC-018",
+      "requirement_id": "REQ-006",
+      "review_ids": [
+        "r007"
+      ],
+      "title": "验证应用重启后登录状态保持",
+      "preconditions": [
+        "用户已登录"
+      ],
+      "steps": [
+        "打开应用",
+        "强制关闭应用",
+        "重新打开应用"
+      ],
+      "expected_result": "应用重启后，登录状态保持。"
+    },
+    {
+      "id": "TC-019",
+      "requirement_id": "REQ-006",
+      "review_ids": [
+        "r007"
+      ],
+      "title": "验证网络切换时登录状态不丢失",
+      "preconditions": [
+        "用户已登录",
+        "网络连接正常"
+      ],
+      "steps": [
+        "打开应用",
+        "切换网络（如Wi-Fi到蜂窝数据）",
+        "观察登录状态"
+      ],
+      "expected_result": "网络切换时，登录状态不丢失。"
+    },
+    {
+      "id": "TC-020",
+      "requirement_id": "REQ-007",
+      "review_ids": [
+        "r008"
+      ],
+      "title": "验证暗黑模式跟随系统设置",
+      "preconditions": [
+        "应用已启动",
+        "系统支持暗黑模式"
+      ],
+      "steps": [
+        "打开应用",
+        "切换系统暗黑模式",
+        "观察应用外观"
+      ],
+      "expected_result": "应用提供暗黑模式，并跟随系统设置。"
+    },
+    {
+      "id": "TC-021",
+      "requirement_id": "REQ-007",
+      "review_ids": [
+        "r008"
+      ],
+      "title": "验证无网络环境下核心功能可用",
+      "preconditions": [
+        "应用已启动",
+        "有缓存数据"
+      ],
+      "steps": [
+        "打开应用",
+        "关闭网络",
+        "尝试查看和编辑数据"
+      ],
+      "expected_result": "在无网络环境下，核心功能（如查看、编辑）可用。"
+    },
+    {
+      "id": "TC-022",
+      "requirement_id": "REQ-007",
+      "review_ids": [
+        "r008"
+      ],
+      "title": "验证离线数据缓存和自动同步",
+      "preconditions": [
+        "应用已启动",
+        "有网络连接"
+      ],
+      "steps": [
+        "打开应用",
+        "在有网络时使用",
+        "关闭网络",
+        "进行编辑操作",
+        "重新连接网络",
+        "观察同步"
+      ],
+      "expected_result": "离线时数据可缓存，联网后自动同步。"
+    },
+    {
+      "id": "TC-023",
+      "requirement_id": "REQ-008",
+      "review_ids": [
+        "r006",
+        "r011",
+        "r015"
+      ],
+      "title": "验证提供灵活的订阅选项",
+      "preconditions": [
+        "应用已启动"
+      ],
+      "steps": [
+        "打开应用",
+        "进入订阅页面",
+        "查看订阅选项"
+      ],
+      "expected_result": "提供更灵活的订阅选项（如月付、年付、终身买断）。"
+    },
+    {
+      "id": "TC-024",
+      "requirement_id": "REQ-008",
+      "review_ids": [
+        "r006",
+        "r011",
+        "r015"
+      ],
+      "title": "验证专业版和导出功能提供免费试用或折扣",
+      "preconditions": [
+        "应用已启动"
+      ],
+      "steps": [
+        "打开应用",
+        "进入专业版或导出功能页面",
+        "查看试用或折扣信息"
+      ],
+      "expected_result": "对专业版和导出功能提供免费试用或折扣。"
+    },
+    {
+      "id": "TC-025",
+      "requirement_id": "REQ-008",
+      "review_ids": [
+        "r006",
+        "r011",
+        "r015"
+      ],
+      "title": "验证价格调整后用户满意度提升",
+      "preconditions": [
+        "应用已启动",
+        "价格已调整"
+      ],
+      "steps": [
+        "打开应用",
+        "查看订阅价格",
+        "收集用户反馈"
+      ],
+      "expected_result": "价格调整后，用户反馈满意度提升。"
+    }
+  ],
+  "trace": {
+    "matrix": [
+      {
+        "requirement_id": "REQ-001",
+        "title": "修复订阅流程中的崩溃问题",
+        "finding_ids": [
+          "F01"
+        ],
+        "review_ids": [
+          "r001",
+          "r004",
+          "r017"
+        ],
+        "test_case_ids": [
+          "TC-001",
+          "TC-002",
+          "TC-003"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-002",
+        "title": "优化应用性能，减少卡顿和冻结",
+        "finding_ids": [
+          "F02"
+        ],
+        "review_ids": [
+          "r003",
+          "r013",
+          "r018"
+        ],
+        "test_case_ids": [
+          "TC-004",
+          "TC-005",
+          "TC-006"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-003",
+        "title": "修复订阅计费与到期问题",
+        "finding_ids": [
+          "F03"
+        ],
+        "review_ids": [
+          "r002",
+          "r006",
+          "r020"
+        ],
+        "test_case_ids": [
+          "TC-007",
+          "TC-008",
+          "TC-009",
+          "TC-010"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-004",
+        "title": "防止同步后数据丢失并提供恢复机制",
+        "finding_ids": [
+          "F04"
+        ],
+        "review_ids": [
+          "r014"
+        ],
+        "test_case_ids": [
+          "TC-011",
+          "TC-012",
+          "TC-013"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-005",
+        "title": "优化后台耗电问题",
+        "finding_ids": [
+          "F05"
+        ],
+        "review_ids": [
+          "r005"
+        ],
+        "test_case_ids": [
+          "TC-014",
+          "TC-015",
+          "TC-016"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-006",
+        "title": "稳定登录状态，减少频繁重新登录",
+        "finding_ids": [
+          "F06"
+        ],
+        "review_ids": [
+          "r007"
+        ],
+        "test_case_ids": [
+          "TC-017",
+          "TC-018",
+          "TC-019"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-007",
+        "title": "增加暗黑模式与离线支持",
+        "finding_ids": [
+          "F07"
+        ],
+        "review_ids": [
+          "r008"
+        ],
+        "test_case_ids": [
+          "TC-020",
+          "TC-021",
+          "TC-022"
+        ],
+        "covered": true
+      },
+      {
+        "requirement_id": "REQ-008",
+        "title": "优化订阅价格策略",
+        "finding_ids": [
+          "F09"
+        ],
+        "review_ids": [
+          "r006",
+          "r011",
+          "r015"
+        ],
+        "test_case_ids": [
+          "TC-023",
+          "TC-024",
+          "TC-025"
+        ],
+        "covered": true
+      }
+    ],
+    "orphaned_findings": [
+      "F08",
+      "F10"
+    ],
+    "unsupported_requirements": [],
+    "missing_testcases": [],
+    "assumptions": [
+      "finding F04（同步后数据丢失且无法恢复）证据不足",
+      "finding F05（后台耗电严重）证据不足",
+      "finding F06（用户需要频繁重新登录，登录状态不稳定）证据不足",
+      "finding F07（用户期望增加暗黑模式与离线支持）证据不足"
+    ]
+  },
+  "meta": {
+    "run_id": "demo_generation",
+    "goal": "订阅转化与可用性",
+    "model": "deepseek-chat",
+    "model_available": true,
+    "data_source": "import",
+    "duration_s": 49.81,
+    "is_cache": true,
+    "generated_at": "2026-08-21T00:49:50+0800",
+    "generated_by": "demo_sample",
+    "note": "演示模式缓存结果：跳过采集与 LLM 时直接回放本文件"
+  }
+}

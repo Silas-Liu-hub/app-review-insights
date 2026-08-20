@@ -26,7 +26,8 @@ async def classify_reviews(
     for start in range(0, len(reviews), BATCH_SIZE):
         batch = reviews[start : start + BATCH_SIZE]
         dicts = [
-            {"id": r.id, "rating": r.rating, "body": r.body} for r in batch
+            {"id": r.id, "rating": r.rating, "body": r.translated_body or r.body}
+            for r in batch
         ]
         data = await client.chat_json(
             classify_messages(dicts, [t.model_dump() for t in themes])

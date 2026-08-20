@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { startAnalyze, importFile } from '../api/client'
+import { useEffect, useState } from 'react'
+import { startAnalyze, importFile, startDemo, health } from '../api/client'
 
 const GOALS = [
   '订阅转化与可用性',
@@ -13,17 +13,41 @@ export default function InputPage({ onStart }: { onStart: (id: string) => void }
   const [url, setUrl] = useState('')
   const [goal, setGoal] = useState(GOALS[0])
   const [customGoal, setCustomGoal] = useState('')
+  const [demoMode, setDemoMode] = useState(false)
+  const [maxReviews, setMaxReviews] = useState('')
+  const [translate, setTranslate] = useState(false)
+  const [modelInfo, setModelInfo] = useState<any>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [file, setFile] = useState<File | null>(null)
 
+  useEffect(() => {
+    health()
+      .then(setModelInfo)
+      .catch(() => {})
+  }, [])
+
   const goalText = goal === '自定义' ? customGoal : goal
+
+  const buildOptions = () => {
+    const options: Record<string, any> = {}
+    if (maxReviews.trim()) {
+      options.max_reviews = parseInt(maxReviews, 10) || 0
+    }
+    options.translate = translate
+    return options
+  }
 
   const handleStart = async () => {
     setError('')
     setBusy(true)
     try {
-      const res = await startAnalyze(url, goalText || '综合体验分析')
+      let res
+      if (demoMode) {
+        res = await startDemo()
+      } else {
+        res = await startAnalyze(url, goalText || '综合体验分析', buildOptions())
+      }
       onStart(res.run_id)
     } catch (e: any) {
       setError(String(e))
@@ -49,6 +73,12 @@ export default function InputPage({ onStart }: { onStart: (id: string) => void }
     }
   }
 
+  const modelLabel = !modelInfo
+    ? '加载中…'
+    : modelInfo.llm_available
+      ? modelInfo.model
+      : '未配置（统计模式）'
+
   return (
     <div className="app">
       <div className="topbar">
@@ -63,14 +93,28 @@ export default function InputPage({ onStart }: { onStart: (id: string) => void }
 
       <div className="panel">
         <h2>输入分析目标</h2>
-        <label>App Store 链接（美区，含 /id 数字）</label>
-        <input
-          type="text"
-          placeholder="https://apps.apple.com/us/app/xxx/id839285684"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-        />
-        <div style={{ height: 12 }} />
+        <label className="check-row" style={{ marginBottom: 10 }}>
+          <input
+            type="checkbox"
+            checked={demoMode}
+            onChange={(e) => setDemoMode(e.target.checked)}
+          />
+          演示模式（跳过采集与 LLM，回放预置缓存结果，离线可用）
+        </label>
+
+        {!demoMode && (
+          <>
+            <label>App Store 链接（美区，含 /id 数字）</label>
+            <input
+              type="text"
+              placeholder="https://apps.apple.com/us/app/xxx/id839285684"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+            />
+            <div style={{ height: 12 }} />
+          </>
+        )}
+
         <div className="row">
           <div>
             <label>分析目标</label>
@@ -95,9 +139,51 @@ export default function InputPage({ onStart }: { onStart: (id: string) => void }
             </div>
           )}
         </div>
+
+        <div style={{ height: 14 }} />
+        <details>
+          <summary style={{ cursor: 'pointer', fontSize: 13, color: 'var(--muted)' }}>
+            高级选项
+          </summary>
+          <div style={{ height: 10 }} />
+          <div className="row">
+            <div>
+              <label>评论上限（留空 = 全部）</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                placeholder="例如 200"
+                value={maxReviews}
+                onChange={(e) => setMaxReviews(e.target.value)}
+              />
+            </div>
+            <div>
+              <label>翻译非英文评论（LLM）</label>
+              <label className="check-row" style={{ marginTop: 8 }}>
+                <input
+                  type="checkbox"
+                  checked={translate}
+                  onChange={(e) => setTranslate(e.target.checked)}
+                />
+                开启翻译（原文保留在本地）
+              </label>
+            </div>
+            <div>
+              <label>当前模型（.env 配置）</label>
+              <div className="mono" style={{ padding: '10px 0' }}>
+                {modelLabel}
+              </div>
+            </div>
+          </div>
+        </details>
+
         <div style={{ height: 16 }} />
-        <button className="primary-lg" onClick={handleStart} disabled={busy || !url.trim()}>
-          开始分析
+        <button
+          className="primary-lg"
+          onClick={handleStart}
+          disabled={busy || (!demoMode && !url.trim())}
+        >
+          {demoMode ? '开始演示' : '开始分析'}
         </button>
       </div>
 

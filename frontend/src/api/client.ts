@@ -28,6 +28,12 @@ export async function startAnalyze(
   return r.json()
 }
 
+export async function startDemo(): Promise<{ run_id: string }> {
+  const r = await fetch(`${BASE}/demo`, { method: 'POST' })
+  if (!r.ok) throw new Error(await r.text())
+  return r.json()
+}
+
 export async function importFile(
   file: File,
   goal: string,
@@ -64,7 +70,11 @@ export function streamEvents(
 ): EventSource {
   const es = new EventSource(`${BASE}/runs/${runId}/events`)
   let ended = false
+  let receivedAny = false
+  let errorCount = 0
   es.onmessage = (e) => {
+    receivedAny = true
+    errorCount = 0
     let ev: StageEvent
     try {
       ev = JSON.parse(e.data)
@@ -82,6 +92,13 @@ export function streamEvents(
     // 仅在已正常结束（收到 __end__）时关闭；否则是断连，交给 EventSource 自动重连
     if (ended) {
       es.close()
+      return
+    }
+    errorCount++
+    // 连续失败且从未收到任何事件：run 可能不存在（如后端已重启），停止重连
+    if (errorCount >= 5 && !receivedAny) {
+      es.close()
+      onEnd()
     }
   }
   return es

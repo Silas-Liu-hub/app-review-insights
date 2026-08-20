@@ -43,6 +43,7 @@ class CleanedReview(Review):
 
     is_duplicate: bool = False
     pii_redacted: bool = False
+    translated_body: Optional[str] = None  # 翻译后的正文（原文保留在 body）
 
 
 class Theme(BaseModel):

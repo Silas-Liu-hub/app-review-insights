@@ -13,6 +13,12 @@ const STAGES = [
   { key: 'export', label: '导出交付' },
 ]
 
+function fmtTime(t?: { start: number; end?: number }) {
+  if (!t) return ''
+  const ms = (t.end ?? Date.now()) - t.start
+  return ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`
+}
+
 export default function RunPage({
   runId,
   onDone,
@@ -25,6 +31,9 @@ export default function RunPage({
   const [statusMap, setStatusMap] = useState<Record<string, string>>({})
   const [logs, setLogs] = useState<string[]>([])
   const [artifacts, setArtifacts] = useState<Record<string, any>>({})
+  const [stageTimes, setStageTimes] = useState<
+    Record<string, { start: number; end?: number }>
+  >({})
   const [error, setError] = useState('')
   const doneRef = useRef(false)
 
@@ -34,6 +43,18 @@ export default function RunPage({
       (ev: StageEvent) => {
         setStatusMap((m) => ({ ...m, [ev.stage]: ev.status }))
         setLogs((l) => [...l, `[${ev.stage}] ${ev.message}`])
+        const now = Date.now()
+        if (ev.status === 'running') {
+          setStageTimes((t) => ({ ...t, [ev.stage]: { start: now } }))
+        } else if (ev.status === 'done' || ev.status === 'error') {
+          setStageTimes((t) => {
+            const prev = t[ev.stage]
+            if (prev && prev.end === undefined) {
+              return { ...t, [ev.stage]: { ...prev, end: now } }
+            }
+            return t
+          })
+        }
         if (ev.artifacts && Object.keys(ev.artifacts).length) {
           setArtifacts((a) => ({ ...a, [ev.stage]: ev.artifacts }))
         }
@@ -91,6 +112,9 @@ export default function RunPage({
                 >
                   <span className={`dot ${st || ''}`} />
                   <span style={{ flex: 1 }}>{s.label}</span>
+                  <span className="mono" style={{ width: 90, textAlign: 'right' }}>
+                    {st === 'running' ? fmtTime(stageTimes[s.key]) : ''}
+                  </span>
                   <span className="mono">{st || '—'}</span>
                 </div>
               )

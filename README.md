@@ -72,6 +72,12 @@ bash scripts/start.sh
 
 也可「导入 JSON/CSV」离线分析本地评论数据。
 
+### 5. 演示模式（离线）
+
+首页勾选「**演示模式**」后点「开始演示」：跳过采集与 LLM，直接回放预置缓存结果
+（`sample_data/demo_result.json`），完整展示 10 步进度、Findings、PRD、测试用例与追溯矩阵，
+**无需网络与 API Key**。缓存只是演示便利，实时采集与 LLM 处理路径完整保留。
+
 ## 数据来源
 
 评论通过 **Apple 官方 iTunes RSS 接口**采集，无需 API key：

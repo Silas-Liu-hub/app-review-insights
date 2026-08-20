@@ -110,3 +110,12 @@ th { color: var(--muted); font-weight: 600; }
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
 .empty { color: var(--muted); text-align: center; padding: 40px 0; }
 a { color: var(--accent); }
+
+.check-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check-row input { width: auto; }
+
+.timeline { display: flex; gap: 8px; flex-wrap: wrap; }
+.timeline-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+.timeline-arrow { color: var(--accent); font-size: 20px; font-weight: 700; }
+
+details summary { user-select: none; }

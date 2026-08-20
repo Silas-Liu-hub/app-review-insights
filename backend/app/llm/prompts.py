@@ -109,6 +109,21 @@ def requirements_messages(
     ]
 
 
+def translate_messages(reviews: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """把非英文评论翻译成英文（保留原意）。"""
+    user = (
+        "请把以下用户评论翻译成英文，保留原意，输出翻译后的正文。\n"
+        "要求：review_id 必须与输入一致；只输出 JSON。\n\n"
+        "评论列表：\n"
+        + json.dumps(reviews, ensure_ascii=False)
+        + '\n\n输出 JSON：\n{"translations": [{"review_id": "...", "translated_body": "..."}]}'
+    )
+    return [
+        {"role": "system", "content": "You are a professional translator. Output JSON only."},
+        {"role": "user", "content": user},
+    ]
+
+
 def testcases_messages(
     requirements: list[dict[str, Any]]
 ) -> list[dict[str, str]]:

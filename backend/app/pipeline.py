@@ -7,7 +7,7 @@ import time
 from typing import Any
 
 from .analyzers import classify, findings as findings_mod, stats, topics
-from .cleaners import dedup, normalize, pii
+from .cleaners import dedup, filter, normalize, pii
 from .collectors import rss as rss_collector
 from .collectors import search_api, url_parser
 from .config import settings
@@ -118,6 +118,34 @@ class Pipeline:
             )
         )
 
+    async def _translate(self, reviews: list[CleanedReview]) -> None:
+        """把非英文评论翻译成英文（原文保留在 body，译文存 translated_body）。"""
+        from .llm.prompts import translate_messages
+
+        non_en = [r for r in reviews if r.lang and r.lang != "en" and r.body]
+        if not non_en:
+            return
+        batch_dicts = [
+            {"id": r.id, "title": r.title, "body": r.body} for r in non_en
+        ]
+        data = await self.client.chat_json(translate_messages(batch_dicts))
+        if not data or not isinstance(data, dict):
+            return
+        translations = data.get("translations", [])
+        if not isinstance(translations, list):
+            return
+        for item in translations:
+            if not isinstance(item, dict):
+                continue
+            rid = str(item.get("review_id", ""))
+            text = str(item.get("translated_body", "")).strip()
+            if not text or not rid:
+                continue
+            for r in non_en:
+                if r.id == rid:
+                    r.translated_body = text
+                    break
+
     async def run(
         self, app_url: str | None, goal: str, options: dict[str, Any] | None = None
     ) -> PipelineResult:
@@ -173,7 +201,7 @@ class Pipeline:
             reviews_raw = reviews_raw[:max_reviews]
 
         # stage 3 清洗
-        await self.emit("clean", "running", "清洗数据（规范化/去重/脱敏/语言标注）")
+        await self.emit("clean", "running", "清洗数据（规范化/去重/脱敏/过滤/语言标注）")
         cleaned: list[CleanedReview] = []
         for r in reviews_raw:
             normalize.normalize_review(r)
@@ -185,13 +213,16 @@ class Pipeline:
                 )
             )
         cleaned, dedup_stats = dedup.dedupe(cleaned)
+        cleaned, spam_stats = filter.filter_spam(cleaned)
         _annotate_langs(cleaned)
+        if options.get("translate") and self.client.available:
+            await self._translate(cleaned)
         stats_result = stats.compute_stats(cleaned)
         await self.emit(
             "clean",
             "done",
             f"清洗完成：{len(cleaned)} 条有效评论",
-            {"stats": stats_result, "dedup": dedup_stats},
+            {"stats": stats_result, "dedup": dedup_stats, "spam": spam_stats},
         )
 
         # stage 4 动态分类

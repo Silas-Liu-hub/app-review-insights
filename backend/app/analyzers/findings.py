@@ -97,7 +97,12 @@ async def build_findings(
             continue
         members = [review_map[rid] for rid in member_ids]
         member_dicts = [
-            {"id": r.id, "rating": r.rating, "body": r.body, "date": r.date}
+            {
+                "id": r.id,
+                "rating": r.rating,
+                "body": r.translated_body or r.body,
+                "date": r.date,
+            }
             for r in members[:40]
         ]
 

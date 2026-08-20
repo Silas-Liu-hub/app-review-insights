@@ -31,7 +31,7 @@ def reviews_to_dicts(reviews: list[CleanedReview]) -> list[dict[str, Any]]:
             "id": r.id,
             "rating": r.rating,
             "title": r.title,
-            "body": r.body,
+            "body": r.translated_body or r.body,
             "date": r.date,
         }
         for r in reviews

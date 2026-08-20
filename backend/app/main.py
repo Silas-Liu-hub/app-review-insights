@@ -16,7 +16,7 @@ from pydantic import BaseModel
 from .collectors import importer, search_api
 from .config import PROJECT_ROOT, settings
 from .pipeline import Pipeline
-from .schemas import PipelineEvent, Review
+from .schemas import PipelineEvent, PipelineResult, Review
 
 app = FastAPI(title="App Review Insights")
 
@@ -76,6 +76,54 @@ async def analyze(req: AnalyzeRequest) -> dict[str, str]:
     asyncio.create_task(
         _run_task(run_id, pipeline, pipeline.run(req.app_url, req.goal, req.options))
     )
+    return {"run_id": run_id}
+
+
+# 演示模式回放的阶段顺序（跳过采集与 LLM，仅回放进度）
+DEMO_STAGES = [
+    ("scope", "确定分析范围"),
+    ("collect", "采集评论（演示：读取缓存）"),
+    ("clean", "清洗数据（演示：读取缓存）"),
+    ("classify", "动态分类（演示：读取缓存）"),
+    ("findings", "证据评估（演示：读取缓存）"),
+    ("plan", "版本规划 / PRD（演示：读取缓存）"),
+    ("testcases", "测试用例（演示：读取缓存）"),
+    ("trace", "追溯校验（演示：读取缓存）"),
+    ("export", "导出交付"),
+]
+
+
+async def _run_demo(run_id: str, pipeline: Pipeline, demo_path: Path) -> None:
+    """演示模式：读取预置缓存结果并回放进度事件。"""
+    try:
+        for stage, msg in DEMO_STAGES:
+            await pipeline.emit(stage, "running", msg)
+            await asyncio.sleep(0.25)
+            await pipeline.emit(stage, "done", msg)
+        data = json.loads(demo_path.read_text(encoding="utf-8"))
+        result = PipelineResult.model_validate(data)
+        result.meta["is_cache"] = True
+        result.meta["demo_mode"] = True
+        result.meta["run_id"] = run_id
+        RUNS[run_id]["result"] = result
+        await pipeline.emit("export", "done", "演示完成（结果来自缓存，非实时处理）")
+        await pipeline.emit("__end__", "done", "演示完成")
+    except Exception as exc:  # noqa: BLE001
+        RUNS[run_id]["error"] = str(exc)
+        await pipeline.emit("error", "error", str(exc))
+        await pipeline.emit("__end__", "error", "演示失败")
+
+
+@app.post("/api/demo")
+async def demo() -> dict[str, str]:
+    """演示模式入口：跳过采集与 LLM，直接回放预置缓存结果。"""
+    demo_path = PROJECT_ROOT / "sample_data" / "demo_result.json"
+    if not demo_path.exists():
+        raise HTTPException(500, "演示数据缺失（sample_data/demo_result.json）")
+    run_id = uuid.uuid4().hex[:12]
+    pipeline = Pipeline(run_id)
+    RUNS[run_id] = {"pipeline": pipeline, "result": None, "error": None}
+    asyncio.create_task(_run_demo(run_id, pipeline, demo_path))
     return {"run_id": run_id}
 
 

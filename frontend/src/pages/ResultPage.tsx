@@ -86,6 +86,45 @@ export default function ResultPage({
     ],
   }
 
+  // 追溯关系图：finding -> requirement -> test_case
+  const graphNodes: any[] = []
+  const graphLinks: any[] = []
+  ;(result.findings || []).forEach((f: any) => {
+    graphNodes.push({ id: f.id, name: f.id, category: 0, symbolSize: 30 })
+  })
+  ;(result.requirements || []).forEach((r: any) => {
+    graphNodes.push({ id: r.id, name: r.id, category: 1, symbolSize: 38 })
+    ;(r.finding_ids || []).forEach((fid: string) => {
+      graphLinks.push({ source: fid, target: r.id })
+    })
+  })
+  ;(result.test_cases || []).forEach((tc: any) => {
+    graphNodes.push({ id: tc.id, name: tc.id, category: 2, symbolSize: 22 })
+    graphLinks.push({ source: tc.requirement_id, target: tc.id })
+  })
+  const graphOpt = {
+    backgroundColor: 'transparent',
+    tooltip: {},
+    legend: [{ data: ['Finding', '需求', '用例'], textStyle: { color: '#94a3b8' } }],
+    series: [
+      {
+        type: 'graph',
+        layout: 'force',
+        roam: true,
+        draggable: true,
+        data: graphNodes,
+        links: graphLinks,
+        categories: [
+          { name: 'Finding', itemStyle: { color: '#38bdf8' } },
+          { name: '需求', itemStyle: { color: '#fbbf24' } },
+          { name: '用例', itemStyle: { color: '#34d399' } },
+        ],
+        label: { show: true, fontSize: 10, color: '#94a3b8' },
+        force: { repulsion: 150, edgeLength: 70 },
+      },
+    ],
+  }
+
   const handleExport = async (format: string) => {
     try {
       const res = await exportResult(result.meta.run_id, format)
@@ -200,14 +239,19 @@ export default function ResultPage({
 
       <div className="panel">
         <h2>需求（PRD）与版本规划</h2>
-        <div className="grid grid-3">
-          {(result.version_plan || []).map((v: any) => (
-            <div key={v.version} className="card">
-              <div className="title">
-                {v.version} {v.name}
+        <div className="timeline">
+          {(result.version_plan || []).map((v: any, i: number) => (
+            <div key={v.version} className="timeline-wrap">
+              <div className="card" style={{ flex: 1 }}>
+                <div className="title">
+                  {v.version} {v.name}
+                </div>
+                <div className="evidence">{v.goal}</div>
+                <div className="mono">{v.requirement_ids?.length || 0} 条需求</div>
               </div>
-              <div className="evidence">{v.goal}</div>
-              <div className="mono">{v.requirement_ids?.length || 0} 条需求</div>
+              {i < (result.version_plan || []).length - 1 && (
+                <div className="timeline-arrow">→</div>
+              )}
             </div>
           ))}
         </div>
@@ -262,6 +306,11 @@ export default function ResultPage({
 
       <div className="panel">
         <h2>追溯矩阵</h2>
+        {graphNodes.length > 0 && (
+          <div style={{ height: 400, marginBottom: 16 }}>
+            <Chart option={graphOpt} />
+          </div>
+        )}
         <table>
           <thead>
             <tr>
