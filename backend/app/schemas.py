@@ -43,7 +43,13 @@ class CleanedReview(Review):
 
     is_duplicate: bool = False
     pii_redacted: bool = False
+    redacted_body: Optional[str] = None  # 脱敏后的正文（原文保留在 body）
     translated_body: Optional[str] = None  # 翻译后的正文（原文保留在 body）
+
+
+def review_text_for_llm(r: "CleanedReview") -> str:
+    """发送给 LLM 的正文：译文优先，其次脱敏文本，最后原文。"""
+    return r.translated_body or r.redacted_body or r.body
 
 
 class Theme(BaseModel):

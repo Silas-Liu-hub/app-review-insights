@@ -125,26 +125,28 @@ class Pipeline:
         non_en = [r for r in reviews if r.lang and r.lang != "en" and r.body]
         if not non_en:
             return
-        batch_dicts = [
-            {"id": r.id, "title": r.title, "body": r.body} for r in non_en
-        ]
-        data = await self.client.chat_json(translate_messages(batch_dicts))
-        if not data or not isinstance(data, dict):
-            return
-        translations = data.get("translations", [])
-        if not isinstance(translations, list):
-            return
-        for item in translations:
-            if not isinstance(item, dict):
+        by_id = {r.id: r for r in non_en}
+        # 分批翻译，避免单次请求过长
+        batch_size = 20
+        for start in range(0, len(non_en), batch_size):
+            batch = non_en[start : start + batch_size]
+            batch_dicts = [
+                {"id": r.id, "title": r.title, "body": r.body} for r in batch
+            ]
+            data = await self.client.chat_json(translate_messages(batch_dicts))
+            if not data or not isinstance(data, dict):
                 continue
-            rid = str(item.get("review_id", ""))
-            text = str(item.get("translated_body", "")).strip()
-            if not text or not rid:
+            translations = data.get("translations", [])
+            if not isinstance(translations, list):
                 continue
-            for r in non_en:
-                if r.id == rid:
-                    r.translated_body = text
-                    break
+            for item in translations:
+                if not isinstance(item, dict):
+                    continue
+                rid = str(item.get("review_id", ""))
+                text = str(item.get("translated_body", "")).strip()
+                if not text or not rid or rid not in by_id:
+                    continue
+                by_id[rid].translated_body = text
 
     async def run(
         self, app_url: str | None, goal: str, options: dict[str, Any] | None = None
@@ -196,8 +198,16 @@ class Pipeline:
         start: float,
         data_source: str,
     ) -> PipelineResult:
-        max_reviews = int(options.get("max_reviews") or len(reviews_raw))
-        if max_reviews > 0 and len(reviews_raw) > max_reviews:
+        max_reviews = len(reviews_raw)
+        raw_max = options.get("max_reviews")
+        if raw_max is not None:
+            try:
+                parsed = int(raw_max)
+            except (TypeError, ValueError):
+                parsed = 0
+            if parsed > 0:
+                max_reviews = parsed
+        if len(reviews_raw) > max_reviews:
             reviews_raw = reviews_raw[:max_reviews]
 
         # stage 3 清洗
@@ -205,11 +215,13 @@ class Pipeline:
         cleaned: list[CleanedReview] = []
         for r in reviews_raw:
             normalize.normalize_review(r)
+            redacted, changed = pii.redact(r.body)
             cleaned.append(
                 CleanedReview(
                     **r.model_dump(),
                     is_duplicate=False,
-                    pii_redacted=pii.contains_pii(r.body),
+                    pii_redacted=changed,
+                    redacted_body=redacted,
                 )
             )
         cleaned, dedup_stats = dedup.dedupe(cleaned)

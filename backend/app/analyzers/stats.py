@@ -13,9 +13,13 @@ from ..schemas import CleanedReview
 
 def _parse_dt(date_str: str) -> datetime.datetime | None:
     try:
-        return datetime.datetime.fromisoformat(date_str.replace("Z", "+00:00"))
+        dt = datetime.datetime.fromisoformat(date_str.replace("Z", "+00:00"))
     except (ValueError, AttributeError):
         return None
+    # 无时区信息按 UTC 处理，避免 naive/aware 相减崩溃
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt
 
 
 def compute_stats(reviews: list[CleanedReview]) -> dict[str, Any]:

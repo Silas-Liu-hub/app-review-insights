@@ -89,14 +89,15 @@ export function streamEvents(
     }
   }
   es.onerror = () => {
-    // 仅在已正常结束（收到 __end__）时关闭；否则是断连，交给 EventSource 自动重连
+    // 仅在已正常结束（收到 __end__）时关闭
     if (ended) {
       es.close()
       return
     }
     errorCount++
-    // 连续失败且从未收到任何事件：run 可能不存在（如后端已重启），停止重连
-    if (errorCount >= 5 && !receivedAny) {
+    // 连续失败达到阈值（无论此前是否收到过事件）即停止：
+    // run 可能已丢失（后端重启）或网络持续故障，避免无限重连卡死
+    if (errorCount >= 5) {
       es.close()
       onEnd()
     }

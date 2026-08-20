@@ -6,7 +6,7 @@ from typing import Any
 from ..llm.client import LLMClient
 from ..llm.prompts import classify_messages
 from ..llm.safety import is_excerpt_from_text, normalize_id_list, safe_float
-from ..schemas import CleanedReview, ReviewTheme, Theme
+from ..schemas import CleanedReview, ReviewTheme, Theme, review_text_for_llm
 
 BATCH_SIZE = 15
 
@@ -26,7 +26,7 @@ async def classify_reviews(
     for start in range(0, len(reviews), BATCH_SIZE):
         batch = reviews[start : start + BATCH_SIZE]
         dicts = [
-            {"id": r.id, "rating": r.rating, "body": r.translated_body or r.body}
+            {"id": r.id, "rating": r.rating, "body": review_text_for_llm(r)}
             for r in batch
         ]
         data = await client.chat_json(
@@ -50,14 +50,17 @@ async def classify_reviews(
                 if tid in theme_ids
             ]
             excerpt = str(item.get("excerpt", ""))
-            body = review_map[rid].body
+            # 摘录校验基于发送给 LLM 的同一份文本（译文/脱敏文本），避免校验错位
+            body = review_text_for_llm(review_map[rid])
             if not is_excerpt_from_text(excerpt, body):
                 excerpt = ""  # 摘录不来自原文 -> 丢弃摘录，避免编造
+            conf = safe_float(item.get("confidence"), 0.5)
+            conf = min(1.0, max(0.0, conf))
             result.append(
                 ReviewTheme(
                     review_id=rid,
                     theme_ids=tids,
-                    confidence=safe_float(item.get("confidence"), 0.5),
+                    confidence=conf,
                     excerpt=excerpt,
                 )
             )

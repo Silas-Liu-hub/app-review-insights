@@ -113,7 +113,7 @@ export default function RunPage({
                   <span className={`dot ${st || ''}`} />
                   <span style={{ flex: 1 }}>{s.label}</span>
                   <span className="mono" style={{ width: 90, textAlign: 'right' }}>
-                    {st === 'running' ? fmtTime(stageTimes[s.key]) : ''}
+                    {fmtTime(stageTimes[s.key])}
                   </span>
                   <span className="mono">{st || '—'}</span>
                 </div>

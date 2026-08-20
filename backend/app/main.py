@@ -29,6 +29,23 @@ app.add_middleware(
 
 # 运行注册表：run_id -> {pipeline, result, error}
 RUNS: dict[str, dict[str, Any]] = {}
+MAX_RUNS = 50  # 注册表上限，超出时移除最早完成的任务（防内存/磁盘泄漏）
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024  # 导入文件上限 50MB
+
+
+def _prune_runs() -> None:
+    """限制注册表与落盘结果的大小，防止长期运行内存/磁盘无限增长。"""
+    if len(RUNS) <= MAX_RUNS:
+        return
+    finished = [
+        rid
+        for rid, r in RUNS.items()
+        if r["result"] is not None or r["error"] is not None
+    ]
+    excess = len(RUNS) - MAX_RUNS
+    for rid in finished[:excess]:
+        del RUNS[rid]
+        (settings.runs_dir / f"{rid}.json").unlink(missing_ok=True)
 
 
 class AnalyzeRequest(BaseModel):
@@ -70,6 +87,7 @@ async def analyze(req: AnalyzeRequest) -> dict[str, str]:
 
     if not req.app_url or not parse_app_id(req.app_url):
         raise HTTPException(400, "无效的 App Store 链接，请提供含 /id数字 的链接")
+    _prune_runs()
     run_id = uuid.uuid4().hex[:12]
     pipeline = Pipeline(run_id)
     RUNS[run_id] = {"pipeline": pipeline, "result": None, "error": None}
@@ -80,6 +98,7 @@ async def analyze(req: AnalyzeRequest) -> dict[str, str]:
 
 
 # 演示模式回放的阶段顺序（跳过采集与 LLM，仅回放进度）
+# export 不在此列表：结果落盘后单独 emit，避免重复 done 事件
 DEMO_STAGES = [
     ("scope", "确定分析范围"),
     ("collect", "采集评论（演示：读取缓存）"),
@@ -89,7 +108,6 @@ DEMO_STAGES = [
     ("plan", "版本规划 / PRD（演示：读取缓存）"),
     ("testcases", "测试用例（演示：读取缓存）"),
     ("trace", "追溯校验（演示：读取缓存）"),
-    ("export", "导出交付"),
 ]
 
 
@@ -120,6 +138,7 @@ async def demo() -> dict[str, str]:
     demo_path = PROJECT_ROOT / "sample_data" / "demo_result.json"
     if not demo_path.exists():
         raise HTTPException(500, "演示数据缺失（sample_data/demo_result.json）")
+    _prune_runs()
     run_id = uuid.uuid4().hex[:12]
     pipeline = Pipeline(run_id)
     RUNS[run_id] = {"pipeline": pipeline, "result": None, "error": None}
@@ -134,18 +153,24 @@ async def import_data(
     app_id: str = Form("import"),
 ) -> dict[str, Any]:
     content = await file.read()
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, f"文件过大（上限 {MAX_UPLOAD_BYTES // (1024 * 1024)}MB）")
     suffix = Path(file.filename or "upload.json").suffix.lower()
     tmp = settings.data_dir / f"upload_{uuid.uuid4().hex}{suffix}"
     tmp.write_bytes(content)
 
-    if suffix == ".csv":
-        reviews, errors = importer.load_csv_reviews(tmp, app_id)
-    else:
-        reviews, errors = importer.load_json_reviews(tmp, app_id)
+    try:
+        if suffix == ".csv":
+            reviews, errors = importer.load_csv_reviews(tmp, app_id)
+        else:
+            reviews, errors = importer.load_json_reviews(tmp, app_id)
+    finally:
+        tmp.unlink(missing_ok=True)  # 用后即删，不残留临时文件
 
     if not reviews:
         raise HTTPException(400, f"无有效评论数据：{errors}")
 
+    _prune_runs()
     run_id = uuid.uuid4().hex[:12]
     pipeline = Pipeline(run_id)
     RUNS[run_id] = {"pipeline": pipeline, "result": None, "error": None}

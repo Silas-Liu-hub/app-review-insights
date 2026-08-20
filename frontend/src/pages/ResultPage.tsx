@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import * as echarts from 'echarts'
 import { exportResult } from '../api/client'
 
@@ -43,87 +43,91 @@ export default function ResultPage({
     )
   }
 
-  const s = result.stats || {}
-  const ratingOpt = {
-    backgroundColor: 'transparent',
-    tooltip: {},
-    xAxis: { type: 'category', data: ['1 星', '2 星', '3 星', '4 星', '5 星'] },
-    yAxis: { type: 'value' },
-    series: [
-      {
-        type: 'bar',
-        data: [1, 2, 3, 4, 5].map(
-          (i) => (s.rating_distribution || {})[String(i)] || 0,
-        ),
-        itemStyle: { color: '#38bdf8' },
-      },
-    ],
-  }
+  // 图表配置用 useMemo 稳定引用，避免每次渲染重建 ECharts 实例
+  const { ratingOpt, themeOpt, graphOpt } = useMemo(() => {
+    const s = result.stats || {}
+    const ratingOpt = {
+      backgroundColor: 'transparent',
+      tooltip: {},
+      xAxis: { type: 'category', data: ['1 星', '2 星', '3 星', '4 星', '5 星'] },
+      yAxis: { type: 'value' },
+      series: [
+        {
+          type: 'bar',
+          data: [1, 2, 3, 4, 5].map(
+            (i) => (s.rating_distribution || {})[String(i)] || 0,
+          ),
+          itemStyle: { color: '#38bdf8' },
+        },
+      ],
+    }
 
-  const themeCounts: Record<string, number> = {}
-  ;(result.review_themes || []).forEach((rt: any) => {
-    ;(rt.theme_ids || []).forEach((tid: string) => {
-      themeCounts[tid] = (themeCounts[tid] || 0) + 1
+    const themeCounts: Record<string, number> = {}
+    ;(result.review_themes || []).forEach((rt: any) => {
+      ;(rt.theme_ids || []).forEach((tid: string) => {
+        themeCounts[tid] = (themeCounts[tid] || 0) + 1
+      })
     })
-  })
-  const themeNames: Record<string, string> = {}
-  ;(result.themes || []).forEach((t: any) => {
-    themeNames[t.id] = t.name
-  })
-  const themeOpt = {
-    backgroundColor: 'transparent',
-    tooltip: { trigger: 'item' },
-    series: [
-      {
-        type: 'pie',
-        radius: ['40%', '70%'],
-        data: Object.entries(themeCounts).map(([id, v]) => ({
-          name: themeNames[id] || id,
-          value: v,
-        })),
-        label: { color: '#94a3b8', fontSize: 11 },
-      },
-    ],
-  }
+    const themeNames: Record<string, string> = {}
+    ;(result.themes || []).forEach((t: any) => {
+      themeNames[t.id] = t.name
+    })
+    const themeOpt = {
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'item' },
+      series: [
+        {
+          type: 'pie',
+          radius: ['40%', '70%'],
+          data: Object.entries(themeCounts).map(([id, v]) => ({
+            name: themeNames[id] || id,
+            value: v,
+          })),
+          label: { color: '#94a3b8', fontSize: 11 },
+        },
+      ],
+    }
 
-  // 追溯关系图：finding -> requirement -> test_case
-  const graphNodes: any[] = []
-  const graphLinks: any[] = []
-  ;(result.findings || []).forEach((f: any) => {
-    graphNodes.push({ id: f.id, name: f.id, category: 0, symbolSize: 30 })
-  })
-  ;(result.requirements || []).forEach((r: any) => {
-    graphNodes.push({ id: r.id, name: r.id, category: 1, symbolSize: 38 })
-    ;(r.finding_ids || []).forEach((fid: string) => {
-      graphLinks.push({ source: fid, target: r.id })
+    // 追溯关系图：finding -> requirement -> test_case
+    const graphNodes: any[] = []
+    const graphLinks: any[] = []
+    ;(result.findings || []).forEach((f: any) => {
+      graphNodes.push({ id: f.id, name: f.id, category: 0, symbolSize: 30 })
     })
-  })
-  ;(result.test_cases || []).forEach((tc: any) => {
-    graphNodes.push({ id: tc.id, name: tc.id, category: 2, symbolSize: 22 })
-    graphLinks.push({ source: tc.requirement_id, target: tc.id })
-  })
-  const graphOpt = {
-    backgroundColor: 'transparent',
-    tooltip: {},
-    legend: [{ data: ['Finding', '需求', '用例'], textStyle: { color: '#94a3b8' } }],
-    series: [
-      {
-        type: 'graph',
-        layout: 'force',
-        roam: true,
-        draggable: true,
-        data: graphNodes,
-        links: graphLinks,
-        categories: [
-          { name: 'Finding', itemStyle: { color: '#38bdf8' } },
-          { name: '需求', itemStyle: { color: '#fbbf24' } },
-          { name: '用例', itemStyle: { color: '#34d399' } },
-        ],
-        label: { show: true, fontSize: 10, color: '#94a3b8' },
-        force: { repulsion: 150, edgeLength: 70 },
-      },
-    ],
-  }
+    ;(result.requirements || []).forEach((r: any) => {
+      graphNodes.push({ id: r.id, name: r.id, category: 1, symbolSize: 38 })
+      ;(r.finding_ids || []).forEach((fid: string) => {
+        graphLinks.push({ source: fid, target: r.id })
+      })
+    })
+    ;(result.test_cases || []).forEach((tc: any) => {
+      graphNodes.push({ id: tc.id, name: tc.id, category: 2, symbolSize: 22 })
+      graphLinks.push({ source: tc.requirement_id, target: tc.id })
+    })
+    const graphOpt = {
+      backgroundColor: 'transparent',
+      tooltip: {},
+      legend: [{ data: ['Finding', '需求', '用例'], textStyle: { color: '#94a3b8' } }],
+      series: [
+        {
+          type: 'graph',
+          layout: 'force',
+          roam: true,
+          draggable: true,
+          data: graphNodes,
+          links: graphLinks,
+          categories: [
+            { name: 'Finding', itemStyle: { color: '#38bdf8' } },
+            { name: '需求', itemStyle: { color: '#fbbf24' } },
+            { name: '用例', itemStyle: { color: '#34d399' } },
+          ],
+          label: { show: true, fontSize: 10, color: '#94a3b8' },
+          force: { repulsion: 150, edgeLength: 70 },
+        },
+      ],
+    }
+    return { ratingOpt, themeOpt, graphOpt }
+  }, [result])
 
   const handleExport = async (format: string) => {
     try {
@@ -132,7 +136,7 @@ export default function ResultPage({
         download('result.json', res.content, 'application/json')
       } else if (format === 'csv') {
         Object.entries(res.files || {}).forEach(([name, content]) =>
-          download(name, content as string, 'text/csv'),
+          download(name, '\uFEFF' + content, 'text/csv'), // BOM 防 Excel 中文乱码
         )
       } else {
         download('prd.md', res.content, 'text/markdown')

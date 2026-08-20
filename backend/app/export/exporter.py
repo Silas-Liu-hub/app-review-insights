@@ -20,7 +20,10 @@ def export_markdown(result: PipelineResult) -> str:
     lines.append(f"# {app.name or app.app_id} — 评论洞察分析报告")
     lines.append("")
     lines.append(f"- 应用 ID：`{app.app_id}`")
-    lines.append(f"- 应用评分：{app.rating}（{app.rating_count} 条评价）")
+    lines.append(
+        f"- 应用评分：{app.rating if app.rating is not None else '-'}"
+        f"（{app.rating_count if app.rating_count is not None else '-'} 条评价）"
+    )
     lines.append(f"- 分析评论数：{len(result.reviews)}")
     lines.append("")
 

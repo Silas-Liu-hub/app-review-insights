@@ -4,6 +4,11 @@ from __future__ import annotations
 from ..schemas import CleanedReview
 
 MIN_BODY_LEN = 5  # 正文少于该长度（去空白后）视为无信息量 spam
+MIN_CJK_LEN = 2  # 中文信息密度高，阈值更小（如「很好」「太差」已有信息量）
+
+
+def _has_cjk(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
 
 
 def filter_spam(
@@ -18,9 +23,10 @@ def filter_spam(
         if not body and not title:
             stats["empty"] += 1
             continue
-        # 去空白后过短且无信息量 → spam
+        # 去空白后过短且无信息量 → spam（中文用更小阈值）
         compact = "".join(body.split())
-        if len(compact) < MIN_BODY_LEN:
+        threshold = MIN_CJK_LEN if _has_cjk(compact) else MIN_BODY_LEN
+        if len(compact) < threshold:
             stats["spam"] += 1
             continue
         kept.append(r)

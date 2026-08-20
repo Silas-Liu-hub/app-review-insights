@@ -17,13 +17,15 @@ def dedupe(reviews: list[CleanedReview]) -> tuple[list[CleanedReview], dict[str,
             continue
         seen_ids.add(r.id)
 
-        # 近似重复键：同一作者 + 相同正文哈希 + 同一日期
-        key = (r.author, r.raw_hash, r.date[:10])
-        if key in seen_keys:
-            r.is_duplicate = True
-            stats["near_dup"] += 1
-        else:
-            seen_keys.add(key)
+        # 无日期信息时无法判定「近」，跳过近似重复判定
+        if r.date:
+            # 近似重复键：同一作者 + 相同正文哈希 + 同一日期
+            key = (r.author, r.raw_hash, r.date[:10])
+            if key in seen_keys:
+                r.is_duplicate = True
+                stats["near_dup"] += 1
+            else:
+                seen_keys.add(key)
 
         result.append(r)
         stats["kept"] += 1

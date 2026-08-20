@@ -6,7 +6,7 @@ from typing import Any
 from ..llm.client import LLMClient
 from ..llm.prompts import theme_discovery_messages
 from ..llm.safety import normalize_id_list
-from ..schemas import CleanedReview, Theme
+from ..schemas import CleanedReview, Theme, review_text_for_llm
 
 
 def sample_reviews(reviews: list[CleanedReview], max_n: int = 60) -> list[CleanedReview]:
@@ -31,7 +31,7 @@ def reviews_to_dicts(reviews: list[CleanedReview]) -> list[dict[str, Any]]:
             "id": r.id,
             "rating": r.rating,
             "title": r.title,
-            "body": r.translated_body or r.body,
+            "body": review_text_for_llm(r),
             "date": r.date,
         }
         for r in reviews

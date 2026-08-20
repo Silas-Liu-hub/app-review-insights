@@ -7,7 +7,7 @@ from typing import Any
 from ..llm.client import LLMClient
 from ..llm.prompts import findings_messages
 from ..llm.safety import normalize_id_list, safe_float
-from ..schemas import CleanedReview, Finding, ReviewTheme, Theme
+from ..schemas import CleanedReview, Finding, ReviewTheme, Theme, review_text_for_llm
 
 CRITICAL_KEYWORDS = (
     "crash", "崩溃", "闪退", "无法打开", "打不开", "黑屏",
@@ -17,9 +17,13 @@ CRITICAL_KEYWORDS = (
 
 def _parse_dt(date_str: str) -> datetime.datetime | None:
     try:
-        return datetime.datetime.fromisoformat(date_str.replace("Z", "+00:00"))
+        dt = datetime.datetime.fromisoformat(date_str.replace("Z", "+00:00"))
     except (ValueError, AttributeError):
         return None
+    # 无时区信息按 UTC 处理，避免 naive/aware 相减崩溃
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt
 
 
 def _is_recent(date_str: str, days: int = 30) -> bool:
@@ -100,7 +104,7 @@ async def build_findings(
             {
                 "id": r.id,
                 "rating": r.rating,
-                "body": r.translated_body or r.body,
+                "body": review_text_for_llm(r),
                 "date": r.date,
             }
             for r in members[:40]
@@ -156,7 +160,7 @@ async def build_findings(
             ]
             sev, rec = _compute_scores(support, review_map)
             freq = len(support) / total
-            goal_rel = safe_float(mf.get("goal_relevance"), 0.5)
+            goal_rel = min(1.0, max(0.0, safe_float(mf.get("goal_relevance"), 0.5)))
             conf = str(mf.get("confidence", "medium")).lower()
             if conf not in ("high", "medium", "low"):
                 conf = "medium"
