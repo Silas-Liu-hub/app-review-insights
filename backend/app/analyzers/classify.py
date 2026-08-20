@@ -34,7 +34,10 @@ async def classify_reviews(
         if not data or not isinstance(data, dict):
             continue
 
-        for item in data.get("classifications", []):
+        classifications = data.get("classifications", [])
+        if not isinstance(classifications, list):
+            continue
+        for item in classifications:
             if not isinstance(item, dict):
                 continue
             rid = str(item.get("review_id", ""))

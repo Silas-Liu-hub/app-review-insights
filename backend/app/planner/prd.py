@@ -39,7 +39,10 @@ async def generate_requirements(
         return reqs
 
     finding_ids = {f.id for f in findings}
-    for item in data.get("requirements", []):
+    requirements_raw = data.get("requirements", [])
+    if not isinstance(requirements_raw, list):
+        requirements_raw = []
+    for item in requirements_raw:
         if not isinstance(item, dict):
             continue
         title = str(item.get("title", "")).strip()

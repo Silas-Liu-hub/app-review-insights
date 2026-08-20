@@ -40,11 +40,21 @@ export async function importFile(
   return r.json()
 }
 
-export async function getResult(runId: string): Promise<any | null> {
-  const r = await fetch(`${BASE}/runs/${runId}/result`)
-  if (r.status === 202) return null
-  if (!r.ok) throw new Error(await r.text())
-  return r.json()
+export interface ResultResponse {
+  ok: boolean
+  result?: any
+  error?: string
+}
+
+export async function getResult(runId: string): Promise<ResultResponse> {
+  try {
+    const r = await fetch(`${BASE}/runs/${runId}/result`)
+    if (r.status === 202) return { ok: false, error: 'running' }
+    if (!r.ok) return { ok: false, error: await r.text() }
+    return { ok: true, result: await r.json() }
+  } catch (e: any) {
+    return { ok: false, error: String(e) }
+  }
 }
 
 export function streamEvents(
@@ -53,17 +63,26 @@ export function streamEvents(
   onEnd: () => void,
 ): EventSource {
   const es = new EventSource(`${BASE}/runs/${runId}/events`)
+  let ended = false
   es.onmessage = (e) => {
-    const ev = JSON.parse(e.data)
+    let ev: StageEvent
+    try {
+      ev = JSON.parse(e.data)
+    } catch {
+      return
+    }
     onEvent(ev)
     if (ev.stage === '__end__') {
+      ended = true
       es.close()
       onEnd()
     }
   }
   es.onerror = () => {
-    es.close()
-    onEnd()
+    // 仅在已正常结束（收到 __end__）时关闭；否则是断连，交给 EventSource 自动重连
+    if (ended) {
+      es.close()
+    }
   }
   return es
 }

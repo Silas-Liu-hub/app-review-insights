@@ -25,6 +25,7 @@ export default function RunPage({
   const [statusMap, setStatusMap] = useState<Record<string, string>>({})
   const [logs, setLogs] = useState<string[]>([])
   const [artifacts, setArtifacts] = useState<Record<string, any>>({})
+  const [error, setError] = useState('')
   const doneRef = useRef(false)
 
   useEffect(() => {
@@ -36,12 +37,19 @@ export default function RunPage({
         if (ev.artifacts && Object.keys(ev.artifacts).length) {
           setArtifacts((a) => ({ ...a, [ev.stage]: ev.artifacts }))
         }
+        if (ev.status === 'error' && ev.message) {
+          setError(ev.message)
+        }
       },
       async () => {
         if (doneRef.current) return
         doneRef.current = true
         const res = await getResult(runId)
-        if (res) onDone(res)
+        if (res.ok && res.result) {
+          onDone(res.result)
+        } else if (res.error && res.error !== 'running') {
+          setError(res.error)
+        }
       },
     )
     return () => es.close()
@@ -55,6 +63,20 @@ export default function RunPage({
           返回
         </button>
       </div>
+
+      {error && (
+        <div className="panel" style={{ borderColor: 'var(--err)' }}>
+          <div style={{ color: 'var(--err)', fontWeight: 600, marginBottom: 6 }}>
+            ⚠️ 分析失败
+          </div>
+          <div className="evidence" style={{ wordBreak: 'break-all' }}>
+            {error}
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <button onClick={onBack}>返回重新尝试</button>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-2">
         <div className="panel">

@@ -108,6 +108,8 @@ async def build_findings(
             )
             if data and isinstance(data, dict):
                 model_findings = data.get("findings", [])
+                if not isinstance(model_findings, list):
+                    model_findings = []
 
         if not model_findings:
             sev, rec = _compute_scores(member_ids, review_map)

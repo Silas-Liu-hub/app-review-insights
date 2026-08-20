@@ -66,6 +66,10 @@ async def _run_task(
 
 @app.post("/api/analyze")
 async def analyze(req: AnalyzeRequest) -> dict[str, str]:
+    from .collectors.url_parser import parse_app_id
+
+    if not req.app_url or not parse_app_id(req.app_url):
+        raise HTTPException(400, "无效的 App Store 链接，请提供含 /id数字 的链接")
     run_id = uuid.uuid4().hex[:12]
     pipeline = Pipeline(run_id)
     RUNS[run_id] = {"pipeline": pipeline, "result": None, "error": None}

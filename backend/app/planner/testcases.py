@@ -37,7 +37,10 @@ async def generate_testcases(
         return cases
 
     req_ids = {r.id for r in requirements}
-    for item in data.get("test_cases", []):
+    test_cases_raw = data.get("test_cases", [])
+    if not isinstance(test_cases_raw, list):
+        test_cases_raw = []
+    for item in test_cases_raw:
         if not isinstance(item, dict):
             continue
         rid = str(item.get("requirement_id", ""))

@@ -54,7 +54,10 @@ async def discover_themes(
 
     valid_ids = {r.id for r in reviews}
     themes: list[Theme] = []
-    for i, t in enumerate(data.get("themes", [])[:15], start=1):
+    themes_raw = data.get("themes", [])
+    if not isinstance(themes_raw, list):
+        themes_raw = []
+    for i, t in enumerate(themes_raw[:15], start=1):
         if not isinstance(t, dict):
             continue
         name = str(t.get("name", "")).strip()
