@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / 前端构建产物
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 环境与密钥
+.env
+
+# 运行时数据（缓存、运行结果）
+backend/data/cache/
+backend/data/runs/
+
+# 系统
+.DS_Store
+Thumbs.db
