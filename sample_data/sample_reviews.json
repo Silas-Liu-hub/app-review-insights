@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "source": "sample",
+    "collected_at": "2026-08-20T00:00:00+00:00",
+    "is_cache": true,
+    "generated_by": "demo_sample",
+    "note": "样例评论数据，仅用于离线演示/导入模式，非实时采集。字段兼容 importer 导入规范。"
+  },
+  "reviews": [
+    {"id": "r001", "rating": 1, "title": "Crashes on subscribe", "body": "The app crashes every time I tap the subscribe button. I cannot pay at all.", "author": "alice", "date": "2026-08-18T10:00:00+00:00", "version": "3.2.1"},
+    {"id": "r002", "rating": 1, "title": "Charged twice", "body": "I was charged twice for the yearly subscription and no refund yet.", "author": "bob", "date": "2026-08-16T09:30:00+00:00", "version": "3.2.0"},
+    {"id": "r003", "rating": 2, "title": "Very laggy", "body": "Scrolling is very laggy on my iPhone 12, freezes for seconds.", "author": "carol", "date": "2026-08-14T08:00:00+00:00", "version": "3.2.0"},
+    {"id": "r004", "rating": 1, "title": "Won't open after update", "body": "After the latest update the app just shows a black screen and closes.", "author": "dave", "date": "2026-08-12T07:15:00+00:00", "version": "3.2.1"},
+    {"id": "r005", "rating": 2, "title": "Battery drain", "body": "This app drains my battery even in background, lost 40% overnight.", "author": "erin", "date": "2026-08-10T06:45:00+00:00", "version": "3.1.9"},
+    {"id": "r006", "rating": 1, "title": "Subscription too expensive", "body": "The subscription price is way too high for what it offers.", "author": "frank", "date": "2026-08-08T05:00:00+00:00", "version": "3.1.9"},
+    {"id": "r007", "rating": 3, "title": "Okay but login issues", "body": "It works but sometimes I have to log in again for no reason.", "author": "grace", "date": "2026-08-05T04:20:00+00:00", "version": "3.1.8"},
+    {"id": "r008", "rating": 3, "title": "Average", "body": "Decent app but missing dark mode and offline support.", "author": "henry", "date": "2026-08-03T03:30:00+00:00", "version": "3.1.8"},
+    {"id": "r009", "rating": 4, "title": "Great tool", "body": "Really useful for tracking my habits, sync works well.", "author": "iris", "date": "2026-08-01T02:00:00+00:00", "version": "3.1.7"},
+    {"id": "r010", "rating": 5, "title": "Love it", "body": "Best app in this category, the reminders are super helpful.", "author": "jack", "date": "2026-07-28T01:00:00+00:00", "version": "3.1.7"},
+    {"id": "r011", "rating": 4, "title": "Solid experience", "body": "Good design and stable, just wish export to CSV was free.", "author": "kate", "date": "2026-07-25T00:30:00+00:00", "version": "3.1.6"},
+    {"id": "r012", "rating": 5, "title": "Excellent", "body": "Simple and effective, exactly what I needed.", "author": "leo", "date": "2026-07-22T23:00:00+00:00", "version": "3.1.6"},
+    {"id": "r013", "rating": 2, "title": "Freezes on export", "body": "Trying to export my data freezes the whole app.", "author": "mia", "date": "2026-07-20T22:10:00+00:00", "version": "3.1.5"},
+    {"id": "r014", "rating": 1, "title": "Data lost", "body": "All my data disappeared after the sync. No way to recover.", "author": "nick", "date": "2026-07-18T21:00:00+00:00", "version": "3.1.5"},
+    {"id": "r015", "rating": 4, "title": "Nice but pricey", "body": "Works well, but the pro plan is a bit expensive.", "author": "olivia", "date": "2026-07-15T20:00:00+00:00", "version": "3.1.4"},
+    {"id": "r016", "rating": 5, "title": "Perfect for daily use", "body": "I use it every day and it never lets me down.", "author": "peter", "date": "2026-07-12T19:00:00+00:00", "version": "3.1.4"},
+    {"id": "r017", "rating": 1, "title": "Crash loop", "body": "Stuck in a crash loop after the update, unusable.", "author": "quincy", "date": "2026-08-19T18:00:00+00:00", "version": "3.2.1"},
+    {"id": "r018", "rating": 3, "title": "评论有点卡", "body": "功能还行，但界面偶尔卡顿，希望优化性能。", "author": "小张", "date": "2026-08-17T12:00:00+00:00", "version": "3.2.0"},
+    {"id": "r019", "rating": 5, "title": "很满意", "body": "整体体验很好，同步速度也快，推荐。", "author": "小李", "date": "2026-08-13T11:00:00+00:00", "version": "3.2.0"},
+    {"id": "r020", "rating": 2, "title": "Sub expired early", "body": "My subscription expired one week early and support is slow.", "author": "rachel", "date": "2026-08-11T16:00:00+00:00", "version": "3.1.9"}
+  ]
+}
